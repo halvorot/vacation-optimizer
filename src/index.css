@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply m-0 min-h-screen font-sans antialiased;
+  }
+}
+
+@layer theme {
+  /* Theme colors */
+  :root {
+    /* Ocean blue */
+    --color-ocean: #60a5fa;
+    --color-ocean-dark: #3b82f6;
+
+    /* Sand */
+    --color-sand: #fef3c7;
+
+    /* Coral */
+    --color-coral: #fb923c;
+    --color-coral-dark: #f97316;
+
+    /* Palm green */
+    --color-palm: #86efac;
+  }
+}
+
+@layer utilities {
+  /* Custom color utilities */
+  .bg-ocean {
+    background-color: var(--color-ocean);
+  }
+
+  .bg-ocean-dark {
+    background-color: var(--color-ocean-dark);
+  }
+
+  .bg-sand {
+    background-color: var(--color-sand);
+  }
+
+  .bg-coral {
+    background-color: var(--color-coral);
+  }
+
+  .bg-coral-dark {
+    background-color: var(--color-coral-dark);
+  }
+
+  .bg-palm {
+    background-color: var(--color-palm);
+  }
+
+  .text-ocean {
+    color: var(--color-ocean);
+  }
+
+  .text-ocean-dark {
+    color: var(--color-ocean-dark);
+  }
+
+  .text-coral {
+    color: var(--color-coral);
+  }
+
+  .text-coral-dark {
+    color: var(--color-coral-dark);
+  }
+
+  .text-palm {
+    color: var(--color-palm);
+  }
+
+  .ring-ocean {
+    --tw-ring-color: var(--color-ocean);
+  }
+
+  .ring-coral-dark {
+    --tw-ring-color: var(--color-coral-dark);
+  }
+
+  .focus\:ring-ocean:focus {
+    --tw-ring-color: var(--color-ocean);
+  }
+
+  .focus\:border-ocean:focus {
+    border-color: var(--color-ocean);
+  }
+
+  .hover\:bg-ocean-dark:hover {
+    background-color: var(--color-ocean-dark);
+  }
+
+  .hover\:bg-coral-dark:hover {
+    background-color: var(--color-coral-dark);
+  }
+}

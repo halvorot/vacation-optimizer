@@ -1,0 +1,36 @@
+# Dependencies
+node_modules
+bun.lockb
+
+# Build output
+dist
+.vite
+
+# Development files
+.git
+.gitignore
+*.log
+.DS_Store
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Testing
+coverage
+.nyc_output
+
+# Docs (not needed in container)
+docs
+README.md
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Cache
+.cache
+.eslintcache
