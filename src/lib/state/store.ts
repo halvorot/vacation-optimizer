@@ -33,6 +33,7 @@ interface VacationStore {
   availableVacationDays: number;
   optimizationPeriod: OptimizationPeriod;
   constraints: Constraint[];
+  maxPeriodLength: number; // Maximum consecutive days in a single vacation period
 
   // Drag State
   dragState: DragState | null;
@@ -67,6 +68,7 @@ interface VacationStore {
   addConstraint: (constraint: Constraint) => void;
   removeConstraint: (constraintId: string) => void;
   clearConstraints: () => void;
+  setMaxPeriodLength: (days: number) => void;
   optimize: () => void;
   reset: () => void;
 
@@ -114,6 +116,7 @@ const getInitialState = () => {
       type: 'whole-year' as const,
     },
     constraints: [],
+    maxPeriodLength: 23, // Default: 3 weeks + weekend (human-preferred max)
     dragState: null,
     calendarData: [],
     optimizationResult: null,
@@ -251,6 +254,14 @@ export const useStore = create<VacationStore>()(
         set({ constraints: [] }, false, 'clearConstraints');
       },
 
+      setMaxPeriodLength: (days) => {
+        set(
+          { maxPeriodLength: Math.max(3, Math.min(60, days)) },
+          false,
+          'setMaxPeriodLength'
+        );
+      },
+
       optimize: () => {
         const state = get();
 
@@ -280,6 +291,7 @@ export const useStore = create<VacationStore>()(
               availableVacationDays: state.availableVacationDays,
               optimizationPeriod: state.optimizationPeriod,
               constraints: state.constraints.length > 0 ? state.constraints : undefined,
+              maxPeriodLength: state.maxPeriodLength,
             });
 
             set(

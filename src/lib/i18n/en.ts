@@ -18,6 +18,8 @@ export const en = {
   inputs: {
     year: 'Year',
     vacationDays: 'Available vacation days',
+    maxPeriodLength: 'Max period',
+    maxPeriodLengthTooltip: 'Maximum consecutive days in a single vacation period',
     holidays: 'Public holidays',
     customHoliday: 'Custom holiday',
     customHolidayName: 'Holiday name',

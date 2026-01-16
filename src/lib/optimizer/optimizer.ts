@@ -55,6 +55,7 @@ export function optimize(inputs: OptimizationInputs): OptimizationResult {
     holidays,
     alreadySetDays,
     constraints = [],
+    maxPeriodLength = 23, // Default: 3 weeks + weekend
   } = inputs;
 
   // Validate inputs
@@ -104,7 +105,8 @@ export function optimize(inputs: OptimizationInputs): OptimizationResult {
     offDays,
     alreadySetDays,
     weekends,
-    holidayDates
+    holidayDates,
+    maxPeriodLength
   );
 
   // Validate all constraints were satisfied
@@ -154,7 +156,8 @@ function selectVacationDays(
   offDays: Date[],
   alreadySetDays: Date[],
   weekends: Date[],
-  holidayDates: Date[]
+  holidayDates: Date[],
+  maxPeriodLength: number
 ): Date[] {
   const selected: Date[] = [];
   let remainingCandidates = [...candidates];
@@ -184,7 +187,10 @@ function selectVacationDays(
         stillNeeded,
         budget,
         offDays,
-        constraint
+        constraint,
+        [],
+        [],
+        maxPeriodLength
       );
 
       selected.push(...constraintSelected);
@@ -214,7 +220,8 @@ function selectVacationDays(
       [...offDays, ...selected],
       null,
       constraints,
-      remainingCandidates
+      remainingCandidates,
+      maxPeriodLength
     );
 
     selected.push(...additionalDays);
@@ -255,7 +262,8 @@ function selectFromClusters(
   offDays: Date[],
   targetConstraint: Constraint | null,
   allConstraints: Constraint[] = [],
-  candidates: Date[] = []
+  candidates: Date[] = [],
+  maxPeriodLength: number = 23
 ): Date[] {
   const selected: Date[] = [];
   let remaining = needed;
@@ -269,11 +277,16 @@ function selectFromClusters(
     }
 
     const subClusters = generateSubClusters(cluster, offDays);
-    allOptions.push(...subClusters);
+
+    // Filter out clusters that exceed max period length
+    const validClusters = subClusters.filter(
+      (c) => c.totalDaysOff <= maxPeriodLength
+    );
+    allOptions.push(...validClusters);
   }
 
-  // Sort by utilization
-  const sortedOptions = sortClustersByUtilization(allOptions);
+  // Sort by human-oriented score (utilization + period length + work gap penalties)
+  const sortedOptions = sortClustersByUtilization(allOptions, offDays);
 
   // Greedily select clusters
   for (const option of sortedOptions) {

@@ -18,6 +18,8 @@ export const no = {
   inputs: {
     year: 'År',
     vacationDays: 'Tilgjengelige feriedager',
+    maxPeriodLength: 'Maks periode',
+    maxPeriodLengthTooltip: 'Maksimalt antall sammenhengende dager i én ferieperiode',
     holidays: 'Helligdager',
     customHoliday: 'Egendefinert helligdag',
     customHolidayName: 'Navn på helligdag',

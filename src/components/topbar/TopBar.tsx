@@ -16,6 +16,8 @@ export const TopBar: React.FC = () => {
   const setYear = useStore((state) => state.setYear);
   const vacationDays = useStore((state) => state.availableVacationDays);
   const setVacationDays = useStore((state) => state.setAvailableVacationDays);
+  const maxPeriodLength = useStore((state) => state.maxPeriodLength);
+  const setMaxPeriodLength = useStore((state) => state.setMaxPeriodLength);
   const period = useStore((state) => state.optimizationPeriod);
   const setPeriod = useStore((state) => state.setOptimizationPeriod);
   const optimize = useStore((state) => state.optimize);
@@ -93,6 +95,27 @@ export const TopBar: React.FC = () => {
                 value={vacationDays}
                 onChange={(e) => setVacationDays(Number(e.target.value))}
                 className="w-16 px-2 py-1 border border-gray-300 rounded focus:ring-2 focus:ring-ocean focus:border-ocean text-sm"
+              />
+            </div>
+
+            {/* Max Period Length Input */}
+            <div className="flex items-center gap-2">
+              <label
+                htmlFor="maxPeriodLength"
+                className="text-sm font-medium text-gray-700 whitespace-nowrap"
+                title={t('inputs.maxPeriodLengthTooltip')}
+              >
+                {t('inputs.maxPeriodLength')}:
+              </label>
+              <input
+                id="maxPeriodLength"
+                type="number"
+                min="3"
+                max="60"
+                value={maxPeriodLength}
+                onChange={(e) => setMaxPeriodLength(Number(e.target.value))}
+                className="w-16 px-2 py-1 border border-gray-300 rounded focus:ring-2 focus:ring-ocean focus:border-ocean text-sm"
+                title={t('inputs.maxPeriodLengthTooltip')}
               />
             </div>
 
