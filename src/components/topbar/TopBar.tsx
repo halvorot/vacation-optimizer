@@ -152,7 +152,7 @@ export const TopBar: React.FC = () => {
             <button
               onClick={optimize}
               disabled={isOptimizing}
-              className="px-6 py-2 bg-coral hover:bg-coral-dark text-white font-semibold rounded-lg shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+              className="cursor-pointer px-6 py-2 bg-coral hover:bg-coral-dark text-white font-semibold rounded-lg shadow-md transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
             >
               {isOptimizing ? t('common.optimizing') : t('common.optimize')}
             </button>
@@ -161,7 +161,7 @@ export const TopBar: React.FC = () => {
             <div className="flex items-center gap-1 border border-gray-300 rounded overflow-hidden">
               <button
                 onClick={() => handleLanguageToggle('no')}
-                className={`px-3 py-1 text-sm font-medium transition-colors ${
+                className={`cursor-pointer px-3 py-1 text-sm font-medium transition-colors ${
                   currentLang === 'no'
                     ? 'bg-ocean text-white'
                     : 'bg-white text-gray-700 hover:bg-gray-100'
@@ -171,7 +171,7 @@ export const TopBar: React.FC = () => {
               </button>
               <button
                 onClick={() => handleLanguageToggle('en')}
-                className={`px-3 py-1 text-sm font-medium transition-colors ${
+                className={`cursor-pointer px-3 py-1 text-sm font-medium transition-colors ${
                   currentLang === 'en'
                     ? 'bg-ocean text-white'
                     : 'bg-white text-gray-700 hover:bg-gray-100'
@@ -199,7 +199,7 @@ export const TopBar: React.FC = () => {
                 <span>{constraint.description}</span>
                 <button
                   onClick={() => removeConstraint(constraint.id)}
-                  className="hover:bg-black/10 rounded-full p-0.5 transition-colors"
+                  className="cursor-pointer hover:bg-black/10 rounded-full p-0.5 transition-colors"
                   title={t('inputs.removeConstraint')}
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

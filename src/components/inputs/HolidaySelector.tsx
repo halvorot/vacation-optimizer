@@ -65,7 +65,7 @@ export const HolidaySelector: React.FC = () => {
               </label>
               <button
                 onClick={() => removeCustomHoliday(holiday.id)}
-                className="text-xs text-red-600 hover:text-red-800"
+                className="cursor-pointer text-xs text-red-600 hover:text-red-800"
               >
                 {t('common.remove')}
               </button>
@@ -96,7 +96,7 @@ export const HolidaySelector: React.FC = () => {
           <button
             onClick={handleAddCustom}
             disabled={!customDate || !customName}
-            className="w-full px-3 py-1 bg-ocean text-white rounded text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-ocean-dark transition-colors"
+            className="cursor-pointer w-full px-3 py-1 bg-ocean text-white rounded text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-ocean-dark transition-colors"
           >
             {t('common.add')}
           </button>

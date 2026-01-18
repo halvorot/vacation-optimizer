@@ -77,7 +77,7 @@ export const ConstraintDialog: React.FC = () => {
             <button
               type="button"
               onClick={() => setType('must-take')}
-              className={`flex-1 px-4 py-2 rounded font-medium transition-colors ${
+              className={`cursor-pointer flex-1 px-4 py-2 rounded font-medium transition-colors ${
                 type === 'must-take'
                   ? 'bg-ocean text-white'
                   : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -88,7 +88,7 @@ export const ConstraintDialog: React.FC = () => {
             <button
               type="button"
               onClick={() => setType('avoid')}
-              className={`flex-1 px-4 py-2 rounded font-medium transition-colors ${
+              className={`cursor-pointer flex-1 px-4 py-2 rounded font-medium transition-colors ${
                 type === 'avoid'
                   ? 'bg-coral text-white'
                   : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -128,14 +128,14 @@ export const ConstraintDialog: React.FC = () => {
           <button
             type="button"
             onClick={handleCancel}
-            className="px-4 py-2 text-gray-700 hover:bg-gray-100 rounded font-medium"
+            className="cursor-pointer px-4 py-2 text-gray-700 hover:bg-gray-100 rounded font-medium"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={handleSave}
-            className="px-4 py-2 bg-ocean text-white rounded font-medium hover:bg-ocean/90"
+            className="cursor-pointer px-4 py-2 bg-ocean text-white rounded font-medium hover:bg-ocean/90"
           >
             Add Constraint
           </button>

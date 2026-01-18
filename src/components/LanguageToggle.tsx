@@ -23,7 +23,7 @@ export const LanguageToggle: React.FC = () => {
     <div className="flex items-center gap-2">
       <button
         onClick={() => handleToggle('no')}
-        className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+        className={`cursor-pointer px-3 py-1 rounded text-sm font-medium transition-colors ${
           currentLang === 'no'
             ? 'bg-ocean text-white'
             : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
@@ -33,7 +33,7 @@ export const LanguageToggle: React.FC = () => {
       </button>
       <button
         onClick={() => handleToggle('en')}
-        className={`px-3 py-1 rounded text-sm font-medium transition-colors ${
+        className={`cursor-pointer px-3 py-1 rounded text-sm font-medium transition-colors ${
           currentLang === 'en'
             ? 'bg-ocean text-white'
             : 'bg-gray-200 text-gray-700 hover:bg-gray-300'

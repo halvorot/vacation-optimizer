@@ -43,14 +43,14 @@ export const InputPanel: React.FC = () => {
         <button
           onClick={optimize}
           disabled={isOptimizing}
-          className="flex-1 px-4 py-2 bg-coral text-white rounded-md font-medium hover:bg-coral-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="cursor-pointer flex-1 px-4 py-2 bg-coral text-white rounded-md font-medium hover:bg-coral-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {isOptimizing ? '...' : t('common.optimize')}
         </button>
         <button
           onClick={reset}
           disabled={isOptimizing}
-          className="px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          className="cursor-pointer px-4 py-2 bg-gray-200 text-gray-700 rounded-md hover:bg-gray-300 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {t('common.reset')}
         </button>

@@ -51,7 +51,7 @@ export const ConstraintInput: React.FC = () => {
               </div>
               <button
                 onClick={() => removeConstraint(constraint.id)}
-                className="text-xs text-red-600 hover:text-red-800"
+                className="cursor-pointer text-xs text-red-600 hover:text-red-800"
               >
                 {t('common.remove')}
               </button>
@@ -110,7 +110,7 @@ export const ConstraintInput: React.FC = () => {
         <button
           onClick={handleAdd}
           disabled={!startDate || !endDate || minDays <= 0}
-          className="w-full px-3 py-2 bg-ocean text-white rounded text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-ocean-dark transition-colors"
+          className="cursor-pointer w-full px-3 py-2 bg-ocean text-white rounded text-sm disabled:opacity-50 disabled:cursor-not-allowed hover:bg-ocean-dark transition-colors"
         >
           {t('common.add')}
         </button>

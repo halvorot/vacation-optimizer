@@ -332,7 +332,7 @@ const SelectionMenuContent: React.FC<{
             {!day.isWeekend && !day.isHoliday && (
               <button
                 onClick={handleMarkVacation}
-                className="w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
+                className="cursor-pointer w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
               >
                 <span
                   className={`w-4 h-4 rounded border-2 flex items-center justify-center ${
@@ -357,7 +357,7 @@ const SelectionMenuContent: React.FC<{
                 {!showHolidayInput ? (
                   <button
                     onClick={() => setShowHolidayInput(true)}
-                    className="w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
+                    className="cursor-pointer w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
                   >
                     <svg className="w-4 h-4 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
@@ -387,7 +387,7 @@ const SelectionMenuContent: React.FC<{
                       <button
                         onClick={handleAddHoliday}
                         disabled={!holidayName.trim()}
-                        className="flex-1 px-2 py-1 text-sm bg-cyan-600 text-white rounded hover:bg-cyan-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="cursor-pointer flex-1 px-2 py-1 text-sm bg-cyan-600 text-white rounded hover:bg-cyan-700 disabled:opacity-50 disabled:cursor-not-allowed"
                       >
                         {t('common.add')}
                       </button>
@@ -396,7 +396,7 @@ const SelectionMenuContent: React.FC<{
                           setShowHolidayInput(false);
                           setHolidayName('');
                         }}
-                        className="px-2 py-1 text-sm border border-gray-300 rounded hover:bg-gray-100"
+                        className="cursor-pointer px-2 py-1 text-sm border border-gray-300 rounded hover:bg-gray-100"
                       >
                         {t('common.close')}
                       </button>
@@ -410,7 +410,7 @@ const SelectionMenuContent: React.FC<{
             {customHoliday && (
               <button
                 onClick={handleRemoveCustomHoliday}
-                className="w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2 text-red-600"
+                className="cursor-pointer w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2 text-red-600"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -422,7 +422,7 @@ const SelectionMenuContent: React.FC<{
             {/* Create Constraint */}
             <button
               onClick={handleStartConstraint}
-              className="w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
+              className="cursor-pointer w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
             >
               <svg className="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -436,7 +436,7 @@ const SelectionMenuContent: React.FC<{
             {/* Mark Range as Vacation */}
             <button
               onClick={handleMarkRangeAsVacation}
-              className="w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
+              className="cursor-pointer w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
             >
               <svg className="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -448,7 +448,7 @@ const SelectionMenuContent: React.FC<{
             {startDate && endDate && hasAnySetDays(startDate, endDate) && (
               <button
                 onClick={handleClearRangeVacation}
-                className="w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
+                className="cursor-pointer w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
               >
                 <svg className="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -460,7 +460,7 @@ const SelectionMenuContent: React.FC<{
             {/* Mark as Avoid (quick avoid constraint) */}
             <button
               onClick={handleMarkAsAvoid}
-              className="w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
+              className="cursor-pointer w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
             >
               <svg className="w-4 h-4 text-coral" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
@@ -471,7 +471,7 @@ const SelectionMenuContent: React.FC<{
             {/* Create Constraint from Range */}
             <button
               onClick={handleStartConstraint}
-              className="w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
+              className="cursor-pointer w-full text-left px-3 py-2 text-sm rounded hover:bg-gray-100 transition-colors flex items-center gap-2"
             >
               <svg className="w-4 h-4 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
